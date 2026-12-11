@@ -7,7 +7,7 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
-# LLM Fine-Tuning: Amazon Product Title Generator
+## LLM Fine-Tuning: Amazon Product Title Generator
 
 This repository is a hands-on example of LLM fine-tuning applied to e-commerce data. It uses an Amazon scraper to collect ~10,000 real product listings, cleans the resulting dataset, and fine-tunes `Qwen3-1.7B-Base` — an open base LLM — so it learns to write Amazon-style product titles. It's built as a developer resource for anyone researching how fine-tuning an LLM works in practice, from raw scraped data to a trained model.
 
@@ -209,17 +209,22 @@ In short: this is a fine-tuning pipeline that uses a scraper for its dataset, ra
 
 ## Practical use cases
 
-1. **Standardizing product titles across a catalog** — Sellers or marketplaces with large catalogs can use a fine-tuned model like this one to generate consistent, Amazon-style titles from structured attributes instead of writing each one manually.
-2. **Learning the LLM fine-tuning workflow end to end** — Because the pipeline is small enough to run on free-tier hardware, it works as a teaching example for developers who want to see scraping, cleaning, LoRA fine-tuning, and evaluation connected in one place.
-3. **Turning scraped category data into a specialized text generator** — The same scrape → clean → fine-tune pattern can be pointed at other structured, repetitive text (descriptions, bullet points, meta titles) by swapping in a different target field.
-4. **Comparing a fine-tuned small model against prompting** — The included test scripts and word-match scoring make it possible to benchmark a fine-tuned `Qwen3-1.7B-Base` against simply prompting a general-purpose LLM for the same title-generation task.
+
+| Use case | What this pipeline gives you |
+| --- | --- |
+| Standardizing product titles across a catalog | A fine-tuned model that generates consistent, Amazon-style titles from structured attributes |
+| Learning the fine-tuning workflow end to end | Scraping, cleaning, LoRA fine-tuning and evaluation connected in one runnable example |
+| Turning scraped category data into a text generator | The same scrape, clean and fine-tune pattern, pointed at a different target field |
+| Comparing a fine-tuned model against prompting | Test scripts and word-match scoring, to benchmark `Qwen3-1.7B-Base` against a general-purpose LLM |
+| Running on modest hardware | A pipeline small enough for free-tier GPUs, so the whole loop can be rehearsed cheaply |
+| Building a domain dataset | A cleaned, structured corpus from public listings, reusable beyond this one task |
 
 ## Related Oxylabs AI agent tooling
 
 This LLM fine-tuning pipeline pairs an Amazon scraper with a trained model. If you are looking to connect Oxylabs products to AI coding assistants or AI agents more broadly, rather than fine-tuning a model yourself, these related repositories are built for that:
 
 * [Oxylabs Agent Skills](https://github.com/oxylabs/agent-skills) – ready-made `skills.md` instructions that teach AI coding agents how to configure and call Oxylabs products, including the Web Scraper API, without guessing parameters.
-* [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp) – an MCP server that exposes Oxylabs [Web Scraper API](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) and [AI Studio](https://aistudio.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) tools (including Amazon-specific scrapers) so AI models and agents can call them directly.
+* [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp) – an MCP server that exposes Oxylabs [Web Scraper API](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) and [AI Studio](https://aistudio.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) tools (including Amazon-specific scrapers) so AI models and agents can call them directly.
 
 ## Learn more
 
