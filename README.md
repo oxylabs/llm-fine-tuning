@@ -21,7 +21,10 @@ The workflow follows one pipeline end to end: **Amazon scraper → clean → fin
 - [Fine-tuning an LLM vs. prompting an LLM or AI scraper](#fine-tuning-an-llm-vs-prompting-an-llm-or-ai-scraper)
 - [Practical use cases](#practical-use-cases)
 - [Related Oxylabs AI agent tooling](#related-oxylabs-ai-agent-tooling)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
 - [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 ## What is LLM fine-tuning?
 
@@ -226,14 +229,44 @@ This LLM fine-tuning pipeline pairs an Amazon scraper with a trained model. If y
 * [Oxylabs Agent Skills](https://github.com/oxylabs/agent-skills) – ready-made `skills.md` instructions that teach AI coding agents how to configure and call Oxylabs products, including the Web Scraper API, without guessing parameters.
 * [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp) – an MCP server that exposes Oxylabs [Web Scraper API](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) and [AI Studio](https://aistudio.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) tools (including Amazon-specific scrapers) so AI models and agents can call them directly.
 
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### What is LLM fine-tuning?
+
+Continuing training on a base model with your own examples, so it learns the shape of one task instead of being instructed about it in every prompt. Here that task is writing Amazon-style product titles from structured attributes.
+
+### Fine-tuning or prompting — which should I use?
+
+Prompt first. Fine-tuning earns its place when the task is narrow, repeated at volume, and the output format matters more than general reasoning. The [comparison section](#fine-tuning-an-llm-vs-prompting-an-llm-or-ai-scraper) above sets out the trade.
+
+### How much data does this need?
+
+This pipeline fine-tunes on roughly 10,000 cleaned Amazon listings. Fewer examples still teach a format; more help the model generalise across categories.
+
+### What hardware is required?
+
+LoRA on a 1.7B base model fits comfortably on a free-tier Kaggle or Colab GPU, which is why `Qwen3-1.7B-Base` was chosen. The full loop can be rehearsed without paid hardware.
+
+### Where does the training data come from?
+
+From public Amazon listings collected through the API in steps 1 to 3, then cleaned in step 4. You need Oxylabs credentials from the [Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) to run those steps.
+
 ## Learn more
 
-- [Web Scraper API documentation](https://developers.oxylabs.io/scraper-apis/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) — full reference for the parameters used by the Amazon scraper in this repository.
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) — full reference for the parameters used by the Amazon scraper in this repository.
 - [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) — create an account and get Web Scraper API credentials.
 - [Qwen3-1.7B-Base model card](https://huggingface.co/Qwen/Qwen3-1.7B-Base) — details on the base model fine-tuned in this repo.
 - [PEFT / LoRA documentation](https://huggingface.co/docs/peft/index) — background on the LoRA method used for fine-tuning.
 - [Kaggle notebooks documentation](https://www.kaggle.com/docs/notebooks) — for running the fine-tuning step on free GPUs.
 
-## Contact us
+## Contacts
 
-If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), or via live chat in the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877). For enterprise inquiries, contact your dedicated account manager.
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
