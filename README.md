@@ -227,7 +227,7 @@ In short: this is a fine-tuning pipeline that uses a scraper for its dataset, ra
 This LLM fine-tuning pipeline pairs an Amazon scraper with a trained model. If you are looking to connect Oxylabs products to AI coding assistants or AI agents more broadly, rather than fine-tuning a model yourself, these related repositories are built for that:
 
 * [Oxylabs Agent Skills](https://github.com/oxylabs/agent-skills) – ready-made `skills.md` instructions that teach AI coding agents how to configure and call Oxylabs products, including the Web Scraper API, without guessing parameters.
-* [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp) – an MCP server that exposes Oxylabs [Web Scraper API](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) and [AI Studio](https://aistudio.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) tools (including Amazon-specific scrapers) so AI models and agents can call them directly.
+* [Oxylabs MCP](https://github.com/oxylabs/oxylabs-mcp) – an MCP server that exposes Oxylabs [Web Scraper API](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=llm-fine-tuning&groupid=877) tools (including Amazon-specific scrapers) so AI models and agents can call them directly.
 
 ## Why choose Oxylabs?
 
